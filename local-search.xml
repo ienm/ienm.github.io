@@ -14,11 +14,11 @@
     
     <tags>
       
-      <tag>js</tag>
-      
       <tag>vue</tag>
       
-      <tag>element plus</tag>
+      <tag>element-plus</tag>
+      
+      <tag>js</tag>
       
     </tags>
     
@@ -37,7 +37,9 @@
     
     <tags>
       
-      <tag>element plus</tag>
+      <tag>element-plus</tag>
+      
+      <tag>js</tag>
       
       <tag>namespace</tag>
       
@@ -58,11 +60,11 @@
     
     <tags>
       
-      <tag>js</tag>
-      
       <tag>vue</tag>
       
-      <tag>element plus</tag>
+      <tag>element-plus</tag>
+      
+      <tag>js</tag>
       
     </tags>
     
@@ -85,6 +87,8 @@
       
       <tag>element-plus</tag>
       
+      <tag>js</tag>
+      
     </tags>
     
   </entry>
@@ -105,6 +109,8 @@
       <tag>vue</tag>
       
       <tag>element-plus</tag>
+      
+      <tag>js</tag>
       
     </tags>
     
@@ -143,6 +149,8 @@
     <tags>
       
       <tag>vue</tag>
+      
+      <tag>js</tag>
       
     </tags>
     
