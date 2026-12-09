@@ -4,6 +4,29 @@
   
   
   <entry>
+    <title>el-popper 解析</title>
+    <link href="/2026/12/07/el-popper%E8%A7%A3%E6%9E%90/"/>
+    <url>/2026/12/07/el-popper%E8%A7%A3%E6%9E%90/</url>
+    
+    <content type="html"><![CDATA[<h1 id="el-popper解析"><a href="#el-popper解析" class="headerlink" title="el-popper解析"></a>el-popper解析</h1><p><code>el-popper</code>是element plus中所有浮层组件的<code>基底</code>，它通常与其他三个组件一起使用：<code>el-trigger</code>、<code>el-content</code>、<code>el-arrow(最不重要)</code>,  他负责提供提供响应式数据引用，然后通过Provide交给子组件让他们能够注入和互相访问。三个组件当中<code>el-content</code>是核心组件，他包含浮层的实现逻辑。</p><h2 id="浮层的实现"><a href="#浮层的实现" class="headerlink" title="浮层的实现"></a>浮层的实现</h2><p><code>el-popper</code>浮层的实现基于第三方依赖<a href="https://www.npmjs.com/package/@popperjs/core">popperjs</a>，这里有趣的是element plus通过一个适配层<strong>隔离</strong>了组件和依赖实现部分，这个适配层是<code>usePopper</code>。它使用自定义的modifier复写了元素的状态更新操作，通过这阻止<code>popperjs</code>去直接操作DOM。以下是代码实现。</p><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs js"><span class="hljs-attr">modifiers</span>: [<br>  ...(modifiers || []),<br>  stateUpdater,<br>  &#123; <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;applyStyles&#x27;</span>, <span class="hljs-attr">enabled</span>: <span class="hljs-literal">false</span> &#125;, <span class="hljs-comment">//关掉对Dom的直接操作</span><br>]<br><span class="hljs-comment">//自定义modifier</span><br><span class="hljs-keyword">const</span> stateUpdater = &#123;<br>  <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;updateState&#x27;</span>,<br>  <span class="hljs-attr">enabled</span>: <span class="hljs-literal">true</span>,<br>  <span class="hljs-attr">phase</span>: <span class="hljs-string">&#x27;write&#x27;</span>,<br>  <span class="hljs-attr">fn</span>: <span class="hljs-function">(<span class="hljs-params">&#123; state &#125;</span>) =&gt;</span> &#123;<br>    <span class="hljs-keyword">const</span> derivedState = <span class="hljs-title function_">deriveState</span>(state)<span class="hljs-comment">//拆出attributes和styles，剔除state中多余的数据避免整个state成为响应式数据</span><br>    <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">assign</span>(states.<span class="hljs-property">value</span>, derivedState)<br>  &#125;,<br>  <span class="hljs-attr">requires</span>: [<span class="hljs-string">&#x27;computeStyles&#x27;</span>],<br>&#125;<br></code></pre></td></tr></table></figure>]]></content>
+    
+    
+    
+    <tags>
+      
+      <tag>js</tag>
+      
+      <tag>element-plus</tag>
+      
+      <tag>vue</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
     <title>el-select解析</title>
     <link href="/2026/11/17/el-select%E8%A7%A3%E6%9E%90/"/>
     <url>/2026/11/17/el-select%E8%A7%A3%E6%9E%90/</url>
@@ -14,11 +37,11 @@
     
     <tags>
       
-      <tag>vue</tag>
+      <tag>js</tag>
       
       <tag>element-plus</tag>
       
-      <tag>js</tag>
+      <tag>vue</tag>
       
     </tags>
     
@@ -37,9 +60,9 @@
     
     <tags>
       
-      <tag>element-plus</tag>
-      
       <tag>js</tag>
+      
+      <tag>element-plus</tag>
       
       <tag>namespace</tag>
       
@@ -60,11 +83,11 @@
     
     <tags>
       
-      <tag>vue</tag>
+      <tag>js</tag>
       
       <tag>element-plus</tag>
       
-      <tag>js</tag>
+      <tag>vue</tag>
       
     </tags>
     
@@ -83,11 +106,11 @@
     
     <tags>
       
-      <tag>vue</tag>
+      <tag>js</tag>
       
       <tag>element-plus</tag>
       
-      <tag>js</tag>
+      <tag>vue</tag>
       
     </tags>
     
@@ -106,11 +129,11 @@
     
     <tags>
       
-      <tag>vue</tag>
+      <tag>js</tag>
       
       <tag>element-plus</tag>
       
-      <tag>js</tag>
+      <tag>vue</tag>
       
     </tags>
     
@@ -148,9 +171,9 @@
     
     <tags>
       
-      <tag>vue</tag>
-      
       <tag>js</tag>
+      
+      <tag>vue</tag>
       
     </tags>
     
